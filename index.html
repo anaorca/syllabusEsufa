@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syllabus Factory | ESUFA</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Librerías de exportación cargadas localmente para máxima confiabilidad -->
+    <script src="docx.js"></script>
+    <script src="FileSaver.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-plane-up brand-icon"></i>
+                <h2>Syllabus <span>Factory</span></h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active"><a href="#"><i class="fa-solid fa-clipboard-list"></i> 1. Información General</a></li>
+                <li><a href="#"><i class="fa-solid fa-bullseye"></i> 2. Objetivos & RAP</a></li>
+                <li><a href="#"><i class="fa-solid fa-layer-group"></i> 3. Estructura & Actividades</a></li>
+                <li><a href="#"><i class="fa-solid fa-check-double"></i> 4. Evaluación & Evidencias</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <p>ESUFA Virtual Modality</p>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-header">
+                <div>
+                    <h1>Creador de Sílabos (Constructor Constructivista)</h1>
+                    <p>Alineación Pedagógica de John Biggs para Ambientes Virtuales de Aprendizaje</p>
+                </div>
+                <div class="actions">
+            <button id="helpBtn" class="btn-secondary" style="background-color: #6c757d; color: white; border: none; margin-right: 15px;"><i class="fa-solid fa-circle-question"></i> Guía Rápida</button>
+            <button id="aiGenerateBtn" class="btn-ai"><i class="fa-solid fa-wand-magic-sparkles"></i> Asistente IA ESUFA</button>
+            <button id="exportPedagogyBtn" class="btn-secondary"><i class="fa-solid fa-list-check"></i> Exportar Diseño Pedagógico</button>
+            <button id="exportEsufaBtn" class="btn-primary" style="margin-left: 10px;"><i class="fa-solid fa-file-word"></i> Exportar Formato ESUFA</button>
+        </div>
+            </header>
+
+            <form id="syllabusForm">
+                <!-- Section 1: General Information -->
+                <section class="form-section active" id="sec-1">
+                    <h3>1. Información General de la Asignatura</h3>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Programa</label>
+                            <input type="text" value="Tecnología en Gestión de Recursos Aéreos" readonly>
+                        </div>
+                        <div class="form-group">
+                        <label>Seleccionar Asignatura / Módulo</label>
+                        <select id="courseSelector" class="custom-select">
+                            <option value="">-- Seleccione una Asignatura Institucional --</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="customCourseGroup" style="display: none; margin-top: -10px;">
+                        <input type="text" id="customCourseName" placeholder="Escriba el nombre de la nueva asignatura..." class="custom-select" style="border-top-color: var(--primary-color);">
+                    </div>
+                    
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Código de Asignatura</label>
+                            <input type="text" id="courseCode" placeholder="Ej. TGA-ADM-01">
+                        </div>
+                        <div class="form-group">
+                            <label>Créditos Académicos</label>
+                            <input type="number" id="credits" min="1" max="10" value="1" required>
+                        </div>
+                    </div>
+
+                    <!-- Automated Calculation Component -->
+                    <div class="calculator-card">
+                        <div class="calc-header">
+                            <i class="fa-solid fa-calculator"></i>
+                            <h4>Distribución Horaria Automática (Modalidad Virtual 100%)</h4>
+                        </div>
+                        <div class="calc-metrics">
+                            <div class="metric">
+                                <span class="label">Horas Totales (48 x crédito)</span>
+                                <span class="value" id="valTotal">48h</span>
+                            </div>
+                            <div class="metric highlight">
+                                <span class="label">A.D. Sincrónico (33.3%)</span>
+                                <span class="value" id="valSinc">16h</span>
+                            </div>
+                            <div class="metric highlight">
+                                <span class="label">T.I. Asincrónico (66.6%)</span>
+                                <span class="value" id="valAsinc">32h</span>
+                            </div>
+                        </div>
+                        <small>De acuerdo a las directivas del ajuste curricular (TGA).</small>
+                    </div>
+                </section>
+
+                <!-- Section 2: Objectives & RAP -->
+        <!-- 2. Objetivos -->
+        <section class="card">
+            <div class="card-header">
+                <h2>2. Objetivos y Resultados de Aprendizaje</h2>
+            </div>
+            
+            <div class="form-group">
+                <label>Objetivo General de la Asignatura</label>
+                <div class="hint" style="font-size: 0.85em; color: #555; margin-bottom: 5px; font-style: italic;"><i class="fa-solid fa-copy"></i> Busque su Sílabo original en PDF/Word, y copie y pegue aquí el objetivo general.</div>
+                <textarea id="generalObj" rows="3" placeholder="Ej: Fomentar el desarrollo del pensamiento crítico..." required></textarea>
+            </div>
+
+                    <div class="ra-builder">
+                        <h4>Resultados de Aprendizaje (RAP)</h4>
+                        <p class="subtitle">Utiliza la taxonomía de Bloom/Biggs para redactar verbos de desempeño.</p>
+                        <div id="raContainer">
+                            <!-- RA Items will be added here -->
+                        </div>
+                        <button type="button" class="btn btn-outline" id="addRABtn"><i class="fa-solid fa-plus"></i> Añadir Nuevo Resultado</button>
+                    </div>
+                </section>
+
+                <!-- Section 3 & 4 (Combined in UI for simplicity) -->
+                <section class="form-section" id="sec-3">
+                    <h3>3. Alineación de Actividades y Evaluación</h3>
+                    <p class="subtitle">Complete la alineación constructiva para cada unidad temática.</p>
+                    
+                    <div id="unitsContainer">
+                        <!-- Units will go here -->
+                    </div>
+                    <button type="button" class="btn btn-outline" id="addUnitBtn"><i class="fa-solid fa-plus"></i> Añadir Unidad Temática</button>
+                </section>
+
+            </form>
+        </main>
+    </div>
+
+    <!-- Modal de Guía Rápida para Dummies -->
+    <div id="helpModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <span class="close-btn" id="closeHelpBtn">&times;</span>
+            <h2>🎓 Guía Rápida: ¿Cómo usar el Creador de Sílabos?</h2>
+            <p>¡Bienvenido/a Docente! Esta herramienta le ayudará a transformar su asignatura presencial al nuevo modelo 100% Virtual del TGA. Siga estos 3 sencillos pasos:</p>
+            
+            <div class="help-step">
+                <div class="step-num">1</div>
+                <div>
+                    <strong>Elija su Materia (o Cree una Nueva) y Revise sus Créditos</strong><br>
+                    Seleccione su asignatura en la lista superior, o elija la opción de la estrella 🌟 <strong>"Crear Asignatura Nueva..."</strong> (para bautizarla como prefiera). <strong>¡Importante!</strong> Escriba manualmente en la casilla el número real de sus créditos académicos (ej: 3) y la página automatizará todos sus cálculos de horas.
+                </div>
+            </div>
+
+            <div class="help-step">
+                <div class="step-num">2</div>
+                <div>
+                    <strong>Copie y Pegue su Syllabus Presencial</strong><br>
+                    Antes de usar la IA, abra en su computador el archivo PDF o Word de su syllabus actual. <strong>Copie y pegue</strong> manualmente el "Objetivo", los "Resultados de Aprendizaje" y los "Nombres de las unidades" en los recuadros en blanco.
+                </div>
+            </div>
+
+            <div class="help-step">
+                <div class="step-num">3</div>
+                <div>
+                    <strong>Pulse el Botón Morado (Asistente IA)</strong><br>
+                    Una vez la herramienta tenga sus datos básicos, haga clic en <em>"Asistente IA ESUFA"</em>. La Inteligencia artificial analizará su texto original y redactará las actividades virtuales.
+                </div>
+            </div>
+
+            <div class="help-step">
+                <div class="step-num">4</div>
+                <div>
+                    <strong>Exporte su Trabajo</strong><br>
+                    Revise todo, y haga clic en los botones de "Exportar". El archivo Word se descargará automáticamente a su computadora, con los formatos institucionales perfectos.
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn-primary" id="gotItBtn" style="width: 100%;">¡Entendido, a trabajar!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts locales -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
